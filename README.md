@@ -10,7 +10,6 @@ public/
   404.html        not-found page
   favicon.svg
   _headers        security + cache headers
-  _redirects      www → apex
 wrangler.jsonc    Cloudflare config (assets dir, custom domains)
 ```
 
