@@ -1,0 +1,178 @@
+/* willfreire.com
+   fog ground, ink text, one hydrant-red accent, brass hairlines.
+   The name in the hero yawns: Bricolage's width axis breathes 75 → 100. */
+
+:root {
+  --fog: #E3E9EC;
+  --fog-deep: #D3DCE1;
+  --ink: #171B1F;
+  --slate: #5C6870;
+  --hydrant: #E04E2B;
+  --brass: #B89D62;
+
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "Newsreader", Georgia, "Iowan Old Style", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --measure: 34rem;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --label-col: 9rem;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--fog);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration-color: var(--brass); text-underline-offset: 0.16em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: var(--hydrant); color: var(--hydrant); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--hydrant); outline-offset: 3px; border-radius: 2px; }
+
+.skip {
+  position: absolute; left: var(--gutter); top: -3rem;
+  padding: .5rem .75rem; background: var(--ink); color: var(--fog);
+  font-family: var(--mono); font-size: .8rem; text-decoration: none; z-index: 10;
+}
+.skip:focus { top: .75rem; }
+
+/* ---------- top bar ---------- */
+.top {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 1.25rem var(--gutter) 0;
+}
+.wordmark {
+  font-family: var(--display); font-weight: 800; font-size: 1.35rem;
+  font-variation-settings: "wdth" 80, "opsz" 24;
+  text-decoration: none; letter-spacing: -0.02em;
+}
+.top nav { display: flex; gap: clamp(1rem, 3vw, 2rem); }
+.top nav a {
+  font-family: var(--mono); font-size: .8rem; text-decoration: none;
+  color: var(--slate); letter-spacing: .01em;
+}
+.top nav a:hover { color: var(--hydrant); }
+
+/* ---------- hero ---------- */
+.hero {
+  padding: clamp(4rem, 14vh, 9rem) var(--gutter) clamp(3rem, 8vh, 5rem);
+  overflow: hidden;
+}
+.eyebrow {
+  margin: 0 0 1.25rem;
+  font-family: var(--mono); font-size: .8rem; color: var(--slate);
+}
+.yawn {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(3.4rem, 21vw, 19rem);
+  line-height: .9;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  animation: yawn 9s cubic-bezier(.45, 0, .2, 1) infinite;
+}
+@keyframes yawn {
+  0%, 12%   { font-variation-settings: "wdth" 75, "opsz" 96; }
+  50%, 60%  { font-variation-settings: "wdth" 100, "opsz" 96; }
+  100%      { font-variation-settings: "wdth" 75, "opsz" 96; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yawn { animation: none; font-variation-settings: "wdth" 88, "opsz" 96; }
+}
+.thesis {
+  margin: 1.75rem 0 0;
+  max-width: 22ch;
+  font-family: var(--body);
+  font-style: italic;
+  font-size: clamp(1.4rem, 3.2vw, 2.4rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+.thesis::first-letter { color: var(--hydrant); }
+
+/* ---------- section grid: label | content ---------- */
+.bio, .now, .work, .contact {
+  display: grid;
+  grid-template-columns: var(--label-col) minmax(0, 1fr);
+  gap: 1rem clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(2.5rem, 7vh, 5rem) var(--gutter);
+  border-top: 1px solid var(--brass);
+  margin: 0 var(--gutter);
+  padding-left: 0; padding-right: 0;
+}
+.label {
+  font-family: var(--mono); font-size: .8rem; color: var(--slate);
+  padding-top: .35rem;
+}
+.label h2 { font: inherit; margin: 0; }
+
+.prose { max-width: var(--measure); }
+.prose p { margin: 0 0 1.1em; }
+.prose p:last-child { margin-bottom: 0; }
+
+/* ---------- now ---------- */
+.now-list { list-style: none; margin: 0; padding: 0; max-width: 40rem; }
+.now-list li + li { margin-top: 2rem; }
+.now-item {
+  display: grid; gap: .3rem; text-decoration: none; color: inherit;
+}
+.now-title {
+  font-family: var(--display); font-weight: 700; font-size: 1.85rem; line-height: 1;
+  font-variation-settings: "wdth" 88, "opsz" 40; letter-spacing: -0.02em;
+}
+.now-item:hover .now-title { color: var(--hydrant); }
+.now-meta { font-family: var(--mono); font-size: .78rem; color: var(--slate); }
+.now-desc { color: var(--ink); max-width: var(--measure); }
+
+/* ---------- work ---------- */
+.work-body { max-width: 44rem; }
+.work-list { list-style: none; margin: 0; padding: 0; }
+.work-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) 3.5rem minmax(0, 1fr);
+  gap: 0 1rem;
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--fog-deep);
+  align-items: baseline;
+}
+.work-list li:last-child { border-bottom: 0; }
+.work-list a { font-family: var(--display); font-weight: 600; font-variation-settings: "wdth" 90, "opsz" 20; text-decoration: none; }
+.work-list a:hover { color: var(--hydrant); }
+.work-list span { font-family: var(--mono); font-size: .78rem; color: var(--slate); }
+.work-list em { font-style: italic; color: var(--slate); }
+.more { margin: 1.5rem 0 0; }
+.more a { text-decoration: none; color: var(--hydrant); }
+.more a:hover { text-decoration: underline; }
+
+/* ---------- contact ---------- */
+.links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+.links a { font-family: var(--display); font-weight: 600; font-size: 1.15rem; font-variation-settings: "wdth" 90, "opsz" 20; text-decoration: none; }
+.links li:first-child a { color: var(--hydrant); }
+.links a:hover { text-decoration: underline; }
+
+/* ---------- footer ---------- */
+.foot {
+  margin: 0 var(--gutter); padding: 2rem 0 3rem;
+  border-top: 1px solid var(--brass);
+  font-family: var(--mono); font-size: .75rem; color: var(--slate);
+}
+.foot p { margin: 0; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 40rem) {
+  .bio, .now, .work, .contact { grid-template-columns: 1fr; gap: .75rem; }
+  .work-list li { grid-template-columns: 1fr auto; }
+  .work-list em { grid-column: 1 / -1; }
+}
