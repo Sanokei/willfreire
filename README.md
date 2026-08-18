@@ -44,10 +44,7 @@ or just open `public/index.html` in a browser — there is no build step.
 
 ## Email
 
-The contact link is `hello@willfreire.com`. To make it real for free:
-Cloudflare dashboard → the `willfreire.com` zone → **Email → Email Routing** → enable, then add a
-custom address `hello@` forwarding to your inbox. Change the address in `index.html` if you'd rather
-use something else.
+The contact link is `william@sanokei.com` (in `index.html`, under "Elsewhere").
 
 ## Editing content
 
