@@ -5,11 +5,14 @@ Personal site for Will Freire. Plain HTML/CSS, no build step, hosted on Cloudfla
 
 ```
 public/
-  index.html      the page
-  styles.css      all styling (the "yawn" animation is in here)
-  404.html        not-found page
-  favicon.svg
-  _headers        security + cache headers
+  index.html          the page
+  styles.css          all styling (the "yawn" animation is in here)
+  404.html            not-found page
+  will-freire.jpg     hero photo (900×900)
+  bellboy-busters.webp  "Just released" card art
+  og.png              1200×630 link-preview card
+  apple-touch-icon.png, favicon.svg
+  _headers            security + cache headers
 wrangler.jsonc    Cloudflare config (assets dir, custom domains)
 ```
 
@@ -43,7 +46,8 @@ or just open `public/index.html` in a browser — there is no build step.
 
 ## Email
 
-The contact link is `william@sanokei.com` (in `index.html`, under "Elsewhere").
+The contact links are `william@sanokei.com` and `william.freire@sanokei.com` (in `index.html`, under
+"Elsewhere"). Both forward through Cloudflare Email Routing on the sanokei.com zone.
 
 ## Editing content
 
@@ -51,9 +55,11 @@ Everything is in `public/index.html`:
 
 - **Hero** — the eyebrow line, the name, and the one-line thesis.
 - **About** — three short paragraphs.
-- **Now** — what you're currently working on (three items; add/remove `<li>`s).
-- **Selected work** — a short list; the "See all" link goes to the full portfolio at sanokei.com.
+- **Currently** — roles and projects, one `<li>` each.
+- **Just released** — the featured card (currently Bellboy Busters).
+- **Selected work** — a short list; the "See all" link goes to the full portfolio wall at
+  portfolio-nnf.pages.dev (mirror: sanokei.github.io/portfolio). sanokei.com is the Sanokei company site now.
 - **Elsewhere** — contact and social links.
 
-There is a placeholder `og:image` reference (`/og.png`) in the `<head>`. Drop a 1200×630 PNG at
-`public/og.png` or delete the two `og:image`/`twitter:card` meta tags.
+`public/og.png` is the link-preview card (photo, stripes and name). If you change the hero, regenerate it at
+1200×630.
