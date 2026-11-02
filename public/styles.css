@@ -23,8 +23,10 @@
   --measure: 36rem;
   --gutter: clamp(1rem, 5vw, 4rem);
   --label-col: 9rem;
-  --stage-h: min(84vh, 56rem);
-  --name-size: clamp(3.6rem, 16vw, 15rem);
+  /* the name has to land above the fold on a laptop, so both are tied to the viewport height:
+     top bar (~3.6rem) + stage - 0.42 name (overlap) + 0.86 name (line box) + breathing room <= 100svh */
+  --name-size: clamp(3.6rem, min(16vw, 24svh), 15rem);
+  --stage-h: min(calc(100svh - 3.6rem - 0.44 * var(--name-size) - 2.5rem), 56rem);
 }
 
 * { box-sizing: border-box; }
@@ -152,13 +154,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--hydrant); outli
   grid-template-columns: var(--label-col) minmax(0, 1fr);
   gap: 1rem clamp(1.5rem, 4vw, 4rem);
   padding: clamp(2.5rem, 7vh, 5rem) 0;
-  border-top: 1px solid var(--brass);
   margin: 0 var(--gutter);
 }
+/* section names are set like the name, just smaller: no rules between sections, the headings carry it */
 .label {
-  margin: 0; padding-top: .4rem;
-  font-family: var(--mono); font-weight: 500; font-size: .72rem;
-  text-transform: uppercase; letter-spacing: .14em;
+  margin: 0;
+  font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-variation-settings: "wdth" 75, "opsz" 48; line-height: 1; letter-spacing: -0.02em;
   color: var(--hydrant);
 }
 .dark .label { color: var(--saffron); }
@@ -179,11 +181,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--hydrant); outli
 
 /* ---------- currently ---------- */
 .roles { list-style: none; margin: 0; padding: 0; max-width: 44rem; }
-.roles li { padding: 1.1rem 0 1.25rem; border-top: 1px solid rgba(184,157,98,.35); }
-.roles li:first-child { border-top: 0; padding-top: .2rem; }
+.roles li { padding: 0 0 2rem; }
+.roles li:last-child { padding-bottom: 0; }
 .role {
   display: block;
-  font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .12em;
+  font-family: var(--mono); font-size: .78rem;
   color: var(--mist);
 }
 .roles a {
@@ -219,7 +221,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--hydrant); outli
 .release-card:hover .cta, .release-card:hover h3 { color: var(--saffron); }
 
 /* ---------- work ---------- */
-.work { border-top: 0; }
 .work-body { max-width: 46rem; }
 .work-list { list-style: none; margin: 0; padding: 0; }
 .work-list li {
@@ -256,7 +257,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--hydrant); outli
 /* ---------- footer ---------- */
 .foot {
   margin: 0 var(--gutter); padding: 2rem 0 3rem;
-  border-top: 1px solid var(--brass);
   font-family: var(--mono); font-size: .75rem; color: var(--slate);
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem;
 }
