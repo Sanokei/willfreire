@@ -87,7 +87,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--hydrant); outli
   position: relative;
   height: var(--photo);
   background: var(--wall);
-  overflow: hidden;
 }
 .stripes {
   position: absolute; inset: 0 var(--photo) 0 0;
@@ -105,8 +104,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--hydrant); outli
 }
 /* the laptop at the bottom of the photo melts into the ink below */
 .stage::after {
-  content: ""; position: absolute; inset: auto 0 0 0; height: 38%;
-  background: linear-gradient(to bottom, rgba(23,27,31,0) 0%, rgba(23,27,31,.55) 45%, var(--ink) 100%);
+  /* taller than the overlap so the tagline above the name reads; hangs 2px past the stage so a fractional edge leaves no seam */
+  content: ""; position: absolute; inset: auto 0 -2px 0; height: 55%;
+  background: linear-gradient(to bottom, rgba(23,27,31,0) 0%, rgba(23,27,31,.7) 45%, var(--ink) 92%);
   pointer-events: none;
 }
 
@@ -147,6 +147,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--hydrant); outli
   margin: 1.25rem 0 0;
   font-family: var(--mono); font-size: .78rem; color: var(--mist);
 }
+/* on desktop the tagline sits on the stage above the name, so nothing peeks over the fold below it */
+@media (min-width: 40.01rem) {
+  .tagline {
+    position: absolute; left: var(--gutter); bottom: 100%;
+    padding-bottom: clamp(.75rem, 2vh, 1.25rem);
+  }
+  .thesis { margin-top: 0; }
+  .eyebrow { margin-top: .6rem; }
+}
 
 /* ---------- section grid: label | content ---------- */
 .bio, .now, .release, .work, .contact {
@@ -156,11 +165,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--hydrant); outli
   padding: clamp(2.5rem, 7vh, 5rem) 0;
   margin: 0 var(--gutter);
 }
-/* section names are set like the name, just smaller: no rules between sections, the headings carry it */
+/* section names are set like the thesis line: no rules between sections, the headings carry it */
 .label {
   margin: 0;
-  font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-  font-variation-settings: "wdth" 75, "opsz" 48; line-height: 1; letter-spacing: -0.02em;
+  font-family: var(--body); font-style: italic; font-weight: 400;
+  font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.1;
   color: var(--hydrant);
 }
 .dark .label { color: var(--saffron); }
@@ -248,7 +257,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--hydrant); outli
   font-variation-settings: "wdth" 85, "opsz" 36; letter-spacing: -0.01em;
   text-decoration: none; color: var(--hydrant); overflow-wrap: anywhere;
 }
-.mail li + li a { color: var(--ink); font-size: clamp(1.05rem, 2.6vw, 1.35rem); }
 .mail a:hover { text-decoration: underline; }
 .links { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
 .links a { font-family: var(--display); font-weight: 600; font-size: 1.15rem; font-variation-settings: "wdth" 90, "opsz" 20; text-decoration: none; }
