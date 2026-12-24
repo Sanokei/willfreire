@@ -1,10 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Will Freire — makes games about people who are bad at their jobs</title>
-  <meta name="description" content="Will Freire is a generalist software developer and game designer. Founder of Yawn Factory (currently building Hoseboy) and Art Allergy. New: Bellboy Busters.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will Freire — makes games about people who are bad at their jobs</title>
+  <meta name="description" content="Will Freire makes games about people who are bad at their jobs. Games, websites and videos: Bellboy Busters, Talkie Glass, Basketball Trainer, Art Allergy, Slop Squash, Kino Instrument and NoTemp.">
   <meta name="theme-color" content="#171B1F">
   <link rel="canonical" href="https://willfreire.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -41,134 +41,271 @@
       "https://www.linkedin.com/in/william-kei-f/",
       "https://github.com/Sanokei",
       "https://sanokei.itch.io",
-      "https://portfolio-nnf.pages.dev/"
+      "https://willfreire.com/museum/"
     ]
   }
   </script>
+<meta name="theme-color" content="#171B1F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;500&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fog:#E3E9EC;--fog-deep:#D3DCE1;--wall:#EFEEE8;--ink:#171B1F;--ink-2:#22282E;
+  --slate:#5C6870;--mist:#9BA7AE;--hydrant:#E04E2B;--brass:#B89D62;--chair:#2B3FA0;--saffron:#E8A33D;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --gutter:clamp(1rem,5vw,4rem);
+  --name-size:clamp(3.6rem,min(16vw,24svh),15rem);
+  --stage-h:min(calc(100svh - 3.6rem - 0.44 * var(--name-size) - 2.5rem),56rem);
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ink);color:var(--fog);font:1.0625rem/1.5 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration-color:var(--brass);text-underline-offset:.16em;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid var(--saffron);outline-offset:4px;border-radius:2px}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="/will-freire.jpg">
-  <link rel="stylesheet" href="/styles.css?v=5">
+/* top bar */
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:1.1rem var(--gutter);background:var(--wall);color:var(--ink)}
+.wordmark{font-family:var(--display);font-weight:800;font-size:1.35rem;font-variation-settings:"wdth" 80,"opsz" 24;text-decoration:none;letter-spacing:-.02em}
+.top nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.25rem clamp(.9rem,3vw,2rem)}
+.top nav a{font-family:var(--mono);font-size:.8rem;text-decoration:none;color:var(--slate)}
+.top nav a:hover{color:var(--hydrant)}
+
+/* hero, same as the live site */
+.stage{--photo:min(var(--stage-h),80vw);position:relative;height:var(--photo);background:var(--wall)}
+.stripes{position:absolute;inset:0 var(--photo) 0 0;display:grid;grid-template-columns:repeat(5,1fr)}
+.stripes i:nth-child(1){background:var(--ink-2)}
+.stripes i:nth-child(2){background:var(--chair)}
+.stripes i:nth-child(3){background:var(--brass)}
+.stripes i:nth-child(4){background:var(--saffron)}
+.stripes i:nth-child(5){background:var(--hydrant)}
+.portrait{position:absolute;right:0;top:0;width:var(--photo);height:var(--photo);object-fit:cover}
+.stage::after{content:"";position:absolute;inset:auto 0 -2px 0;height:55%;background:linear-gradient(to bottom,rgba(23,27,31,0),rgba(23,27,31,.7) 45%,var(--ink) 92%);pointer-events:none}
+.nameplate{position:relative;z-index:1;margin-top:calc(-0.42 * var(--name-size));padding:0 var(--gutter) clamp(2.5rem,7vh,4.5rem)}
+.yawn{margin:0;font-family:var(--display);font-weight:800;font-size:var(--name-size);line-height:.86;letter-spacing:-.035em;white-space:nowrap;font-variation-settings:"wdth" 75,"opsz" 96;animation:yawn 9s cubic-bezier(.45,0,.2,1) infinite}
+.yawn span:last-child{color:var(--hydrant)}
+@keyframes yawn{0%,12%{font-variation-settings:"wdth" 75,"opsz" 96}50%,60%{font-variation-settings:"wdth" 100,"opsz" 96}100%{font-variation-settings:"wdth" 75,"opsz" 96}}
+.thesis{margin:1.5rem 0 0;max-width:24ch;font-family:var(--display);font-weight:600;font-variation-settings:"wdth" 85,"opsz" 36;letter-spacing:-.015em;font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.15}
+.eyebrow{margin:.6rem 0 0;font-family:var(--mono);font-size:.78rem;color:var(--mist)}
+@media(min-width:40.01rem){.tagline{position:absolute;left:var(--gutter);bottom:100%;padding-bottom:clamp(.75rem,2vh,1.25rem)}.thesis{margin-top:0}}
+
+/* section headings: the name's yawn, smaller */
+section{padding:clamp(3rem,8vh,5.5rem) var(--gutter)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 2rem;margin-bottom:clamp(1.5rem,3vw,2.25rem)}
+.head h2{margin:0;font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 75,"opsz" 72;letter-spacing:-.03em;font-size:clamp(2rem,4vw,3rem);line-height:.9;color:var(--saffron)}
+#sites .head h2{color:var(--hydrant)}
+.head a{font-family:var(--mono);font-size:.78rem;text-decoration:none;color:var(--saffron)}
+.head a:hover{text-decoration:underline}
+
+/* games mosaic */
+.games{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1.75rem,3vw,2.5rem) clamp(1.25rem,2.4vw,2rem)}
+.g{grid-column:span 4;text-decoration:none;color:inherit;display:block}
+.g.w7{grid-column:span 7}.g.w5{grid-column:span 5}.g.w6{grid-column:span 6}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--ink-2);transition:transform .25s ease,box-shadow .25s ease}
+.g.w7 .shot{aspect-ratio:16/9.4}
+.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
+.shot video{background:#000}
+.shot img+img{opacity:0}
+.g:hover .shot,.g:focus-visible .shot{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--c,var(--hydrant))}
+.feat .shot{box-shadow:10px 10px 0 var(--hydrant)}
+.feat:hover .shot{box-shadow:13px 13px 0 var(--saffron)}
+.g:hover .shot img+img,.g:focus-visible .shot img+img{opacity:1}
+.shot .logo{object-fit:contain;padding:8%;background:var(--ink)}
+.cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .7rem;margin-top:1rem}
+.cap h3{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.35rem,2vw,1.75rem);line-height:1;letter-spacing:-.025em;font-variation-settings:"wdth" 80,"opsz" 48}
+.g.w7 .cap h3{font-size:clamp(1.7rem,2.8vw,2.4rem)}
+.cap span{font-family:var(--mono);font-size:.72rem;color:var(--mist)}
+.cap p{flex-basis:100%;margin:.25rem 0 0;color:#C4CDD2;font-size:.98rem;line-height:1.4}
+.g:hover h3{color:var(--saffron)}
+.c1{--c:var(--hydrant)}.c2{--c:var(--saffron)}.c3{--c:var(--chair)}.c4{--c:var(--brass)}
+
+/* the rest, as plain links */
+.more{grid-column:1/-1;margin-top:.5rem}
+.more ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.75rem}
+.more a{font-family:var(--display);font-weight:600;font-size:1.05rem;font-variation-settings:"wdth" 90,"opsz" 20;text-decoration:none;color:#C4CDD2}
+.more a:hover{color:var(--saffron);text-decoration:underline}
+.more .all{color:var(--saffron)}
+
+/* sites: light run, browser windows */
+#sites{background:var(--fog);color:var(--ink)}
+#sites .head a{color:var(--hydrant)}
+.sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.75rem,3vw,2.5rem) clamp(1.25rem,2.4vw,2rem)}
+.win{text-decoration:none;color:inherit;display:block}
+.frame{background:var(--ink);transition:transform .25s,box-shadow .25s}
+.bar{display:flex;align-items:center;gap:.4rem;padding:.55rem .7rem}
+.bar i{width:.7rem;height:.7rem;border-radius:50%;background:var(--hydrant)}
+.bar i:nth-child(2){background:var(--saffron)}.bar i:nth-child(3){background:var(--brass)}
+.bar span{margin-left:.5rem;flex:1;font-family:var(--mono);font-size:.72rem;color:var(--mist);background:var(--ink-2);padding:.2rem .6rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.frame img{aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}
+.win:hover .frame,.win:focus-visible .frame{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--c)}
+.win .cap p{color:var(--slate)}
+.win .cap span{color:var(--slate)}
+.win:hover h3{color:var(--hydrant)}
+
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.75rem,3vw,2.5rem) clamp(1.25rem,2.4vw,2rem)}
+.v{text-decoration:none;color:inherit;display:block}
+.v .shot{aspect-ratio:16/9.5}
+.v .shot img{object-fit:cover}
+.v h3{margin:.85rem 0 0;font-family:var(--display);font-weight:700;font-size:1.1rem;line-height:1.15;font-variation-settings:"wdth" 88,"opsz" 24;letter-spacing:-.01em}
+.v:hover .shot{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--c)}
+.v:hover h3{color:var(--saffron)}
+
+/* contact */
+#contact{background:var(--fog);color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:1rem 3rem}
+.mail{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,4.4vw,3rem);font-variation-settings:"wdth" 80,"opsz" 48;letter-spacing:-.02em;text-decoration:none;color:var(--hydrant);overflow-wrap:anywhere}
+.mail:hover{text-decoration:underline}
+.links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.75rem}
+.links a{font-family:var(--display);font-weight:600;font-size:1.05rem;font-variation-settings:"wdth" 90,"opsz" 20;text-decoration:none}
+.links a:hover{text-decoration:underline;color:var(--hydrant)}
+.foot{background:var(--fog);color:var(--slate);padding:0 var(--gutter) 2.5rem;font-family:var(--mono);font-size:.75rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}
+.foot p{margin:0}
+
+@media(max-width:60rem){
+  .g,.g.w7,.g.w5,.g.w6{grid-column:span 6}
+  .sites,.vids{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:40rem){
+  .games{grid-template-columns:minmax(0,1fr)}
+  .g,.g.w7,.g.w5,.g.w6{grid-column:auto}
+  .sites,.vids{grid-template-columns:minmax(0,1fr)}
+  .feat .shot{box-shadow:7px 7px 0 var(--hydrant)}
+  :root{--name-size:27vw}
+  .yawn span{display:block}
+  .nameplate{margin-top:calc(-0.62 * var(--name-size))}
+  .top nav a{font-size:.74rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .yawn{animation:none;font-variation-settings:"wdth" 88,"opsz" 96}
+  .shot,.frame,.shot img{transition:none}
+}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="#top" aria-label="Will Freire, home">wf</a>
+  <nav aria-label="Primary">
+    <a href="#games">Games</a><a href="#sites">Sites</a><a href="#videos">Videos</a><a href="#contact">Contact</a>
+  </nav>
+</header>
 
-  <header class="top">
-    <a class="wordmark" href="/" aria-label="Will Freire, home">wf</a>
-    <nav aria-label="Primary">
-      <a href="#now">Now</a>
-      <a href="#work">Work</a>
-      <a href="https://portfolio-nnf.pages.dev/" rel="me">Portfolio</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+<main id="top">
+  <div class="stage">
+    <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <img class="portrait" src="/img/will-freire.jpg" width="900" height="900" alt="Will Freire laughing at his desk behind a sticker-covered laptop.">
+  </div>
+  <div class="nameplate">
+    <div class="tagline">
+      <p class="thesis">Makes games about people who are bad at their jobs.</p>
+      <p class="eyebrow">William Kei Freire · generalist software developer · Sano online</p>
+    </div>
+    <h1 class="yawn"><span>Will</span> <span>Freire</span></h1>
+  </div>
 
-  <main id="main">
-   <div class="dark">
-    <section class="hero" aria-labelledby="name">
-      <div class="stage">
-        <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <img class="portrait" src="/will-freire.jpg" width="900" height="900"
-             alt="Will Freire laughing at his desk behind a sticker-covered laptop and a stack of books.">
+  <section id="games" aria-label="Games">
+    <div class="head"><h2>Games</h2><a href="https://sanokei.itch.io">All of it on itch.io →</a></div>
+    <div class="games" id="gamegrid"></div>
+  </section>
+
+  <section id="sites" aria-label="Sites and services">
+    <div class="head"><h2>Sites</h2></div>
+    <div class="sites" id="sitegrid"></div>
+  </section>
+
+  <section id="videos" aria-label="Videos">
+    <div class="head"><h2>Videos</h2><a href="https://www.youtube.com/@_NoTemp">NoTemp on YouTube →</a></div>
+    <div class="vids" id="vidgrid"></div>
+  </section>
+
+  <section id="contact" aria-label="Contact">
+    <a class="mail" href="mailto:william.freire@sanokei.com">william.freire@sanokei.com</a>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/william-kei-f/">LinkedIn</a></li>
+      <li><a href="https://github.com/Sanokei">GitHub</a></li>
+      <li><a href="https://sanokei.itch.io">itch.io</a></li>
+      <li><a href="https://www.youtube.com/@_NoTemp">YouTube</a></li>
+      <li><a href="https://yawnfactory.com">Yawn Factory</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="foot">
+  <p>© 2026 Will Freire. Yawn Factory is a real company.</p>
+  <p>Mirror of the wall: <a href="https://sanokei.github.io/portfolio/">sanokei.github.io/portfolio</a></p>
+</footer>
+
+<script>
+{
+  const games = [
+    {t:'Bellboy Busters', y:'2026', tag:'Comfy Jam Autumn', line:'Fish bellhops versus the thing in the hotel walls.', u:'https://sanokei.itch.io/bellboybusters', i:['bb-1'], v:'bb-loop', w:'w7 feat', c:'c1'},
+    {t:'Talkie Glass', y:'2026', tag:'2 players', line:'A co-op puzzle game you play in two browser windows.', u:'https://talkieglass.com', i:['tg-menu'], w:'w5', c:'c2', k:'tg'},
+    {t:'Basketball Trainer', y:'2026', tag:'FMV', line:'Hunter Clapton will improve your basketball game.', u:'https://sanokei.itch.io/basketball-trainer', i:['bt-1'], v:'bt-loop', w:'w5', c:'c3'},
+    {t:'Handjob: The Blower Gallery', y:'2026', tag:'FMV heist', line:'A gang of hands robs a gallery owned by the big fan.', u:'https://github.com/Sanokei/Handjob-The-Blower-Gallery', i:['hj-1'], v:'hj-loop', w:'w7', c:'c4'},
+    {t:'Fish out of Water', y:'2024', tag:'GMTK Jam', line:'A fish takes a first job at a human canning factory.', u:'https://sanokei.itch.io/fish-out-of-water', i:['fow-1'], w:'w6', c:'c2'},
+    {t:'Productivity App', y:'2023', line:'A productivity app that makes you productive.', u:'https://sanokei.itch.io/productivity-app', i:['pa-1','pa-2'], w:'w6', c:'c1'},
+    {t:"Coots: Bug Squasher", y:'2023', tag:'Ludwig Jam', line:'Solve puzzles in code as a sleepy cat.', u:'https://sanokei.itch.io/coots-bug-squasher', i:['coots-1','coots-logo'], w:'w6', c:'c3'},
+    {t:'Adventure of Sir Robin', y:'2023', tag:'GMTK Jam', line:'A cluttered tale of two souls never meeting.', u:'https://sanokei.itch.io/adventure-of-sir-robin', i:['sr-1','sr-2'], w:'w6', c:'c4'}
+  ];
+  const more = [
+    ['We Mice','https://sanokei.itch.io/we-mice'],['Hoseboy','https://hoseboy.com'],['Chopline','https://chopline.net'],
+    ['Corruption','https://sanokei.itch.io/corruption'],['Intern','https://sanokei.itch.io/intern'],
+    ['Merlin Economics','https://sanokei.itch.io/merlin-economics'],['The Arcane Observer','https://arcaneobserver.com/']
+  ];
+  const sites = [
+    {t:'Art Allergy', host:'artallergy.com', line:'An independent creative house for experimental publishing.', u:'https://artallergy.com', i:'aa-1', c:'var(--hydrant)'},
+    {t:'Slop Squash', host:'slopsquash.com', line:'A browser extension that flags posts that look AI-made.', u:'https://slopsquash.com', i:'ss-1', c:'var(--saffron)'},
+    {t:'Kino Instrument', host:'kinoinstrument.com', line:'Block a scene in 3D, then generate the video from it.', u:'https://kinoinstrument.com', i:'ki-1', c:'var(--chair)'}
+  ];
+  const vids = [
+    ['I own the only Rhythm game Minecraft server','TMu2vhGB3PQ','v-rhythm','c1'],
+    ['idiot makes game better than Twitch streamer','r4YAIGFr_jQ','v-twitch','c2'],
+    ['Trying to get MrBeast to acquire my company','877sXXGHLH0','v-mrbeast','c3',1],
+    ["Why nobody watched Captain Disillusion's Ghost Dog Video",'lYo3vGrA2EM','v-ghostdog','c4'],
+    ['Making AI Clown Rap','f-85DdAtBUo','v-clown','c1',1],
+    ['We put an unreported security vulnerability for Google in a game | Hackpunk','on_j-yx_9Jw','v-hackpunk','c2']
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const src = n => `/img/${n}.${n === 'coots-logo' ? 'png' : 'jpg'}`;
+
+  document.getElementById('gamegrid').innerHTML = games.map(g => `
+    <a class="g ${g.w || ''} ${g.c}" href="${g.u}">
+      <div class="shot ${g.k || ''}">
+        ${g.v ? `<video src="/vid/${g.v}.mp4" poster="${src(g.i[0])}" muted loop playsinline preload="metadata" aria-label="${esc(g.t)} gameplay"></video>`
+          : g.i.map((n, j) => `<img src="${src(n)}" alt="${j ? '' : esc(g.t) + ' screenshot'}" loading="lazy"${n === 'coots-logo' ? ' class="logo"' : ''}>`).join('')}
       </div>
-      <div class="nameplate">
-        <h1 id="name" class="yawn"><span>Will</span> <span>Freire</span></h1>
-        <div class="tagline">
-          <p class="thesis">Makes games about people who are bad at their&nbsp;jobs.</p>
-          <p class="eyebrow">William Kei Freire · generalist software developer · Sano online</p>
-        </div>
-      </div>
-    </section>
+      <div class="cap"><h3>${esc(g.t)}</h3><span>${g.y}${g.tag ? ' · ' + esc(g.tag) : ''}</span><p>${esc(g.line)}</p></div>
+    </a>`).join('') + `
+    <div class="more">
+      <ul>${more.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}
+        <li><a class="all" href="https://willfreire.com/museum">See all twenty-four, hung on a wall →</a></li></ul>
+    </div>`;
 
-    <section class="bio" aria-labelledby="bio-h">
-      <h2 id="bio-h" class="label">Bio</h2>
-      <div class="prose">
-        <p class="lede">Will Freire is a generalist software developer, which is the polite term for someone who keeps starting things. He runs <a href="https://yawnfactory.com">Yawn Factory</a>, a small game studio whose first game, <a href="https://hoseboy.com">Hoseboy</a>, is about a boy, a mountain, and a fire hose long enough to climb it. He also founded <a href="https://artallergy.com">Art Allergy</a>, an independent creative house for experimental publishing, games, films, and prints.</p>
-        <p>Before that he made a hacking game starring a cat, a management game starring a dictator, a god game starring an intern, a workplace drama starring a fish, and, most recently, a hotel staffed by more fish. He is beginning to notice a theme.</p>
-        <p>Online he goes by Sano. He has been programming for over a decade and still finds it fun, which his friends consider suspicious.</p>
-      </div>
-    </section>
+  document.getElementById('sitegrid').innerHTML = sites.map(s => `
+    <a class="win" href="${s.u}" style="--c:${s.c}">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>${esc(s.host)}</span></div>
+        <img src="/img/${s.i}.jpg" alt="${esc(s.t)} home page" loading="lazy"></div>
+      <div class="cap"><h3>${esc(s.t)}</h3><p>${esc(s.line)}</p></div>
+    </a>`).join('');
 
-    <section id="now" class="now" aria-labelledby="now-h">
-      <h2 id="now-h" class="label">Currently</h2>
-      <ul class="roles">
-        <li>
-          <span class="role">Founder · Yawn Factory</span>
-          <a href="https://hoseboy.com">Hoseboy</a>
-          <p>A game about using a water hose to get up a mountain. Spray down and the recoil lifts you; the higher you climb, the more the water costs. In development.</p>
-        </li>
-        <li>
-          <span class="role">Designer · Developer</span>
-          <a href="https://sanokei.itch.io/we-mice">We Mice</a>
-          <p>3D multiplayer parkour. Build the course on the fly, then race it while inconveniencing everyone else. Work in progress.</p>
-        </li>
-        <li>
-          <span class="role">Creative director</span>
-          <a href="https://artallergy.com">Art Allergy</a>
-          <p>An independent creative house: experimental publishing, games, films, prints, and creator‑led projects.</p>
-        </li>
-      </ul>
-    </section>
+  document.getElementById('vidgrid').innerHTML = vids.map(([t, id, n, c, clip]) => `
+    <a class="v ${c}" href="https://www.youtube.com/watch?v=${id}">
+      <div class="shot">${clip ? `<video src="/vid/${n}.mp4" poster="/img/${n}.jpg" muted loop playsinline preload="metadata" aria-label="${esc(t)}"></video>` : `<img src="/img/${n}.jpg" alt="" loading="lazy">`}</div>
+      <h3>${esc(t)}</h3>
+    </a>`).join('');
 
-    <section class="release" aria-labelledby="release-h">
-      <h2 class="label">Just released</h2>
-      <a class="release-card" href="https://sanokei.itch.io/bellboybusters">
-        <figure>
-          <img src="/bellboy-busters.webp" width="1200" height="952" loading="lazy"
-               alt="Bellboy Busters: fish bellhops platforming through a haunted hotel.">
-        </figure>
-        <div class="release-text">
-          <span class="role">Comfy Jam Autumn 2026 · 2D multiplayer platformer</span>
-          <h3 id="release-h">Bellboy Busters</h3>
-          <p>You are a fish working at a hotel, and something is living in its walls. Grab some friends, run the deathrun, and reach the ghost — if you can make it there. Made in two weeks.</p>
-          <span class="cta">Play it on itch.io →</span>
-        </div>
-      </a>
-    </section>
-   </div>
-
-    <section id="work" class="work" aria-labelledby="work-h">
-      <h2 id="work-h" class="label">Selected work</h2>
-      <div class="work-body">
-        <ol class="work-list" reversed>
-          <li><a href="https://sanokei.itch.io/bellboybusters">Bellboy Busters</a><span>2026</span><em>Fish bellhops versus the thing in the hotel walls.</em></li>
-          <li><a href="https://chopline.net">Chopline</a><span>2026</span><em>A rhythm MMO inside Minecraft where every tree has a song.</em></li>
-          <li><a href="https://sanokei.itch.io/fish-out-of-water">Fish out of Water</a><span>2024</span><em>A fish takes a first job at a human canning factory.</em></li>
-          <li><a href="https://arcaneobserver.com/">The Arcane Observer</a><span>2024</span><em>A self‑updating newspaper that explains the day's real oddities with wizards.</em></li>
-          <li><a href="https://sanokei.itch.io/merlin-economics">Merlin Economics</a><span>2024</span><em>A board game about commodity speculation, with fortune‑telling cards.</em></li>
-          <li><a href="https://sanokei.itch.io/coots-bug-squasher">Coot's Bug Squasher</a><span>2023</span><em>A cat hacks computers using a custom toy language, AlphaJargon.</em></li>
-          <li><a href="https://sanokei.itch.io/corruption">Corruption</a><span>2023</span><em>Swipe left or right on selling your new country to capitalists.</em></li>
-          <li><a href="https://sanokei.itch.io/intern">Intern</a><span>2021</span><em>A god game about cleaning up after a bumbling intern.</em></li>
-          <li><a href="https://github.com/Sanokei/David-The-Duck">David the Duck</a><span>2021</span><em>A desktop pet that waddles around your screen. A birthday present.</em></li>
-        </ol>
-        <p class="more"><a href="https://portfolio-nnf.pages.dev/">See all twenty‑four, hung on a wall →</a></p>
-      </div>
-    </section>
-
-    <section id="contact" class="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h" class="label">Elsewhere</h2>
-      <div>
-        <ul class="mail">
-          <li><a href="mailto:william.freire@sanokei.com">william.freire@sanokei.com</a></li>
-        </ul>
-        <ul class="links">
-          <li><a href="https://www.linkedin.com/in/william-kei-f/" rel="me">LinkedIn</a></li>
-          <li><a href="https://github.com/Sanokei" rel="me">GitHub</a></li>
-          <li><a href="https://sanokei.itch.io" rel="me">itch.io</a></li>
-          <li><a href="https://yawnfactory.com">Yawn Factory</a></li>
-          <li><a href="https://portfolio-nnf.pages.dev/" rel="me">Portfolio</a></li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <p>© <span id="year">2026</span> Will Freire. Yawn Factory is a real company.</p>
-    <p>Mirror of the wall: <a href="https://sanokei.github.io/portfolio/">sanokei.github.io/portfolio</a></p>
-  </footer>
-
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clips = document.querySelectorAll('.shot video');
+  if (!still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+    }), {threshold: .25});
+    clips.forEach(v => io.observe(v));
+  }
+}
+</script>
 </body>
 </html>

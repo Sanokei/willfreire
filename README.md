@@ -5,8 +5,10 @@ Personal site for Will Freire. Plain HTML/CSS, no build step, hosted on Cloudfla
 
 ```
 public/
-  index.html          the page
-  styles.css          all styling (the "yawn" animation is in here)
+  index.html          the page (its styling is inline; the "yawn" animation is in there)
+  styles.css          styling for 404.html
+  img/, vid/          game, site and video screenshots and short muted loops
+  museum/             the 3D museum wall, copied from Sanokei/portfolio, served at /museum
   404.html            not-found page
   will-freire.jpg     hero photo (900×900)
   bellboy-busters.webp  "Just released" card art
